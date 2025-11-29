@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Comment as ModelsComment;
 use Dom\Comment;
+use Illuminate\Auth\Events\Validated;
+use Illuminate\Contracts\Support\ValidatedData;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class StudentController extends Controller
 {
@@ -16,16 +19,29 @@ class StudentController extends Controller
     }
     public function AddStudent(Request $request)
     {
-        $student = new ModelsComment();
-        $student->content = $request->content;
-        $student->author = $request->author;
-        $student->copy_from = $request->copy_from;
-        $student->save();
-        // return $request->input();
+        $rules = array(
+            'author' => 'required|min:2|max:15',
+            'content' => 'required|min:5|max:255',
+            'copy_from' => 'required|min:2|max:50',
+        );
+        $validator = Validator::make($request->all(), $rules);
+        if ($validator->fails()) {
+            return "Error Found Why ";
+        } else {
+            $student = new ModelsComment();
+            $student->content = $request->content;
+            $student->author = $request->author;
+            $student->copy_from = $request->copy_from;
+            $student->save();
+
+            // return $request->input();
+        }
     }
 
-     public function StudentUpdate(Request $request)
+    public function StudentUpdate(Request $request)
     {
+
+
         // return "Update API is called";
         $student = ModelsComment::find($request->id);
         $student->content = $request->content;
@@ -34,7 +50,7 @@ class StudentController extends Controller
         $student->save();
         // return $request->input();
     }
-      public function StudentDelete(Request $request)
+    public function StudentDelete(Request $request)
     {
         // return "Update API is called";
         $student = ModelsComment::find($request->id);
@@ -42,12 +58,17 @@ class StudentController extends Controller
         // return $request->input();
     }
 
-      public function StudentsSearch($name)
+    public function StudentsSearch($name)
     {
         // return $name;
-        return "Search Api is called";
-       
+        $student = ModelsComment::where('author', 'like', '%' . $name . '%')->get();
+        if ($student) {
+            return ['result' => $student];
+        } else {
+            return ['result' => 'No Data Found'];
+        }
+        // return "Search Api is called" . $name;
+
         // return $request->input();
     }
-    
 }
