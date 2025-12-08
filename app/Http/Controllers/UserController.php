@@ -32,4 +32,8 @@ class UserController extends Controller
         $user['name'] = $user->name;
         return ['success' => $success, 'user' => $user, 'message' => 'User registered successfully'];
     }
+    public function new(Request $request)
+    {
+        return "New API is called";
+    }
 }

@@ -28,7 +28,7 @@ Route::get('test', function () {
 Route::post('sinUp', [UserController::class, 'singUp']);
 Route::post('logIn', [UserController::class, 'logIn']);
 Route::group(['middleware' => 'auth:sanctum'], function () {
-
+    
     Route::get('student', [StudentController::class, 'index']);
     Route::post('add', [StudentController::class, 'AddStudent']);
     Route::put('delete', [StudentController::class, 'StudentDelete']);
@@ -36,3 +36,5 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::resource('member', MemeberController::class);
 });
 Route::post('logIn', [UserController::class, 'logIn'])->name('logIn');
+
+Route::post('new', [UserController::class, 'new'])->name('new');
