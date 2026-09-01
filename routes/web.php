@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+// test route 
 Route::get('/', function () {
     return view('welcome');
 });
